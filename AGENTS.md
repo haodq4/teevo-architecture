@@ -9,7 +9,30 @@ This repository holds the C4 diagrams of Teevo: C1 (System Context) and C2 (Cont
 2. Run `python3 build.py --check`. Fix every message; each one names the item and the remedy.
 3. Run `python3 build.py`, then open the changed PNG and look at it. The check cannot judge whether it looks good.
 4. Run `python3 -m unittest discover tests`.
-5. Commit the data together with the generated files. Ask the user before every commit and push.
+5. Show the user the changed PNG and `git status`. Ask before every commit and every push.
+6. Commit the data together with the generated files, then publish as described below.
+
+`build.py` needs Python 3.10 or newer and no packages. The PNG files need Chrome or Chromium; `--no-png` skips them,
+but then they are out of date, so say so. If the build prints `ERROR`, nothing was written: fix the data and run it again.
+
+## Publish
+
+The page is public at https://haodq4.github.io/teevo-architecture/. GitHub Pages serves `index.html` from the root of
+`main`, so a push to `main` publishes it. There is no build on GitHub: **a push without a fresh `python3 build.py`
+leaves the old diagram online.**
+
+    git add -A
+    git commit -m "feat: add the report service to C2"
+    git push
+
+- Commit messages are in English: `feat:` for content, `fix:` for corrections, `docs:` for documentation.
+  Do not add AI attribution.
+- Never force push.
+- The page updates a few minutes after the push. Compare it with the local file before reporting success:
+
+      curl -s https://haodq4.github.io/teevo-architecture/ | cmp - index.html && echo published
+
+- Links can open a diagram or a node: `#c1`, `#c2`, `#c2/unichat-be`.
 
 ## Files
 

@@ -2,7 +2,7 @@
 
 Interactive C4 diagrams of Teevo: C1 System Context and C2 Container.
 
-**View:** open `index.html` in a browser. It is one self-contained file and works offline.
+**View:** https://haodq4.github.io/teevo-architecture/, or open `index.html` in a browser. It is one self-contained file and works offline.
 The PNG files are static copies.
 
 **Change:** edit the data in `diagrams/`, then run
