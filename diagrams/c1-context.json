@@ -1,0 +1,29 @@
+{
+  "title": "C1. System Context: hệ thống Teevo",
+  "view": [0, 0, 1470, 745],
+  "nodes": [
+    {"name": "Khách của shop", "kind": "person", "box": [40, 70, 270, 96], "text": ["Nhắn tin hỏi mua hàng"], "icon": "customer"},
+    {"name": "Chủ shop, nhân viên", "kind": "person", "box": [585, 70, 270, 96], "text": ["Dùng web và app mobile"], "icon": "shop"},
+    {"name": "Đội vận hành Teevo", "kind": "person", "box": [1160, 70, 270, 96], "text": ["Theo dõi, quản lý hệ thống"], "icon": "operations"},
+    {"name": "Teevo", "kind": "system", "box": [540, 330, 360, 140], "type": "Software System", "text": ["Gom tin nhắn từ nhiều kênh về một nơi,", "cho nhân viên và AI cùng trả lời khách"]},
+    {"name": "Nền tảng chat", "kind": "external", "box": [40, 330, 270, 140], "type": "Software System", "text": ["Facebook, Zalo OA, Zalo cá nhân,", "TikTok, WhatsApp, Telegram, Discord"], "icon_row": ["facebook", "zalo", "tiktok", "whatsapp", "telegram", "discord"]},
+    {"name": "DC5 AI Agent", "kind": "external", "box": [1160, 330, 270, 140], "type": "Software System", "text": ["Sinh câu trả lời,", "lưu knowledge base"], "icon": "ai-agent"},
+    {"name": "KiotViet", "kind": "external", "box": [40, 610, 270, 100], "type": "Software System", "text": ["Sản phẩm, khách hàng, đơn"], "icon": "kiotviet"},
+    {"name": "Google", "kind": "external", "box": [413, 610, 270, 100], "type": "Software System", "text": ["Đăng nhập, reCAPTCHA"], "icon": "google"},
+    {"name": "Apple", "kind": "external", "box": [787, 610, 270, 100], "type": "Software System", "text": ["Đăng nhập"], "icon": "apple"},
+    {"name": "Firebase", "kind": "external", "box": [1160, 610, 270, 100], "type": "Software System", "text": ["Push tới app mobile"], "icon": "firebase"}
+  ],
+  "arrows": [
+    {"from": "Khách của shop", "to": "Nền tảng chat", "path": "M130,166 V328", "label": ["Nhắn tin"], "label_at": [140, 250], "label_align": "start"},
+    {"from": "Khách của shop", "to": "Teevo", "path": "M240,166 V290 H560 V328", "label": ["Xem, xác nhận đơn [HTTPS]"], "label_at": [400, 282]},
+    {"from": "Chủ shop, nhân viên", "to": "Teevo", "path": "M720,166 V328", "label": ["Quản lý hội thoại", "[HTTPS, WebSocket]"], "label_at": [730, 218], "label_align": "start"},
+    {"from": "Đội vận hành Teevo", "to": "Teevo", "path": "M1295,166 V290 H885 V328", "label": ["Dùng console Inside [HTTPS]"], "label_at": [1100, 282]},
+    {"from": "Nền tảng chat", "to": "Teevo", "path": "M310,370 H538", "label": ["Chuyển tin của khách", "[webhook, WebSocket]"], "label_at": [424, 346]},
+    {"from": "Teevo", "to": "Nền tảng chat", "path": "M540,430 H312", "label": ["Gửi câu trả lời", "[HTTPS API]"], "label_at": [426, 450]},
+    {"from": "Teevo", "to": "DC5 AI Agent", "path": "M900,400 H1158", "label": ["Xin câu trả lời,", "quản lý knowledge", "[HTTP/JSON]"], "label_at": [1030, 346]},
+    {"from": "Teevo", "to": "KiotViet", "path": "M600,470 V545 H175 V608", "label": ["Đồng bộ dữ liệu, tạo đơn [HTTPS]"], "label_at": [385, 537]},
+    {"from": "Teevo", "to": "Google", "path": "M650,470 V608", "label": ["Đăng nhập,", "reCAPTCHA"], "label_at": [658, 572], "label_align": "start"},
+    {"from": "Teevo", "to": "Apple", "path": "M820,470 V608", "label": ["Đăng nhập"], "label_at": [828, 580], "label_align": "start"},
+    {"from": "Teevo", "to": "Firebase", "path": "M870,470 V545 H1295 V608", "label": ["Gửi push [HTTPS]"], "label_at": [1090, 537]}
+  ]
+}

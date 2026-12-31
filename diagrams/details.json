@@ -1,0 +1,211 @@
+{
+  "unichat-be": {
+    "notes": [
+      "Nhận tin từ mọi kênh, lưu hội thoại, gửi trả lời về đúng kênh.",
+      "Mỗi shop là một tenant, dữ liệu tách theo tenant.",
+      "Khi shop bật AI: hỏi AI trước. AI lỗi thì mới dùng trả lời tự động.",
+      "AI cần nhân viên hỗ trợ: gửi tin chờ cho khách, tối đa 1 tin mỗi 30 phút, và báo nhân viên.",
+      "Đăng nhập sai nhiều lần thì yêu cầu reCAPTCHA."
+    ]
+  },
+  "unichat-fe": {
+    "notes": [
+      "Web cho chủ shop và nhân viên, chạy tại teevo.vn.",
+      "Trình duyệt gọi API của unichat-be.",
+      "Nhận tin mới realtime qua WebSocket (STOMP).",
+      "Có trang công khai để khách của shop xem và xác nhận đơn."
+    ]
+  },
+  "chathub-mobile": {
+    "notes": [
+      "App mobile cho shop: chủ shop và nhân viên đều dùng.",
+      "Nhận tin realtime qua STOMP và push qua Firebase."
+    ]
+  },
+  "unichat-cms": {
+    "notes": [
+      "Quản lý nội dung cho unichat-fe.",
+      "Có database riêng. Ảnh lưu ở MinIO."
+    ]
+  },
+  "unichat-inside-fe": {
+    "notes": [
+      "Console nội bộ cho đội vận hành.",
+      "Gọi API của unichat-inside-be."
+    ]
+  },
+  "unichat-inside-be": {
+    "notes": [
+      "Thống kê và quản lý knowledge base.",
+      "Có database riêng, đọc database của Teevo ở chế độ chỉ đọc.",
+      "Gọi unichat-ai để cập nhật knowledge."
+    ]
+  },
+  "unichat-ai": {
+    "notes": [
+      "Cổng duy nhất gọi sang DC5 AI Agent.",
+      "Giới hạn mặc định cho câu trả lời: 2000 ký tự."
+    ]
+  },
+  "unichat-zalo-personal": {
+    "notes": [
+      "Cầu nối Zalo cá nhân và nhóm.",
+      "Tự mở kết nối ra Zalo, không dùng webhook của Zalo.",
+      "Chuyển tin về unichat-be bằng webhook nội bộ."
+    ]
+  },
+  "unichat-discord": {
+    "notes": [
+      "Cầu nối bot Discord, dùng thư viện discord.js.",
+      "Chuyển tin về unichat-be bằng webhook nội bộ."
+    ]
+  },
+  "unichat-pos-kiotviet": {
+    "notes": [
+      "Lưu bản sao dữ liệu KiotViet: sản phẩm, khách hàng, đơn.",
+      "Webhook: ghi dữ liệu ngay khi KiotViet báo thay đổi.",
+      "Định kỳ 15 phút: quét bù phần webhook bị sót.",
+      "Khách xác nhận đơn nháp thì tạo đơn thật trên KiotViet."
+    ]
+  },
+  "unichat-mcp": {
+    "notes": [
+      "Bộ công cụ chỉ đọc cho AI Agent: liệt kê hội thoại và đọc tin nhắn của một hội thoại.",
+      "Lấy dữ liệu từ API nội bộ của unichat-be."
+    ]
+  },
+  "unichat-pos-mcp": {
+    "notes": [
+      "Bộ công cụ POS cho AI Agent: tra hàng, tồn kho, khách, đơn.",
+      "AI chỉ tạo được đơn nháp, khách xác nhận mới thành đơn thật."
+    ]
+  },
+  "PostgreSQL": {
+    "notes": [
+      "Mỗi dịch vụ dùng database riêng: Teevo, Inside, POS, CMS."
+    ]
+  },
+  "Redis": {
+    "notes": [
+      "Lưu phiên đăng nhập dùng chung giữa các pod của unichat-be.",
+      "Cần cho đăng nhập bằng Google và Apple khi chạy nhiều pod."
+    ]
+  },
+  "RabbitMQ": {
+    "notes": [
+      "Phát sự kiện realtime tới mọi pod của unichat-be, để màn hình nào cũng nhận được tin mới."
+    ]
+  },
+  "MinIO": {
+    "notes": [
+      "Lưu ảnh, tệp đính kèm của hội thoại và ảnh của CMS."
+    ]
+  },
+  "Facebook": {
+    "notes": [
+      "Nhận tin bằng webhook, kèm polling API mỗi 2 giây để không sót.",
+      "Gửi tin bằng Graph API v26.0.",
+      "Hỗ trợ trả lời tự động."
+    ]
+  },
+  "Zalo OA": {
+    "notes": [
+      "Nhận tin bằng webhook. Gửi tin bằng Zalo Open API v3.0 và v2.0.",
+      "Hỗ trợ trả lời tự động."
+    ]
+  },
+  "TikTok": {
+    "notes": [
+      "Nhận tin bằng webhook. Gửi tin bằng TikTok Business API v1.3.",
+      "Hỗ trợ trả lời tự động."
+    ]
+  },
+  "WhatsApp": {
+    "notes": [
+      "Nhận tin bằng webhook. Gửi tin bằng Graph API v26.0.",
+      "Chưa hỗ trợ trả lời tự động theo từ khóa."
+    ]
+  },
+  "Telegram": {
+    "notes": [
+      "Nhận tin bằng webhook. Gửi tin bằng Telegram Bot API.",
+      "Chưa hỗ trợ trả lời tự động theo từ khóa."
+    ]
+  },
+  "Zalo cá nhân": {
+    "notes": [
+      "Đi qua cầu nối unichat-zalo-personal.",
+      "Trong nhóm chat, AI và trả lời tự động không chạy."
+    ]
+  },
+  "Discord": {
+    "notes": [
+      "Đi qua cầu nối unichat-discord.",
+      "Chưa hỗ trợ trả lời tự động theo từ khóa."
+    ]
+  },
+  "DC5 AI Agent": {
+    "notes": [
+      "Do team AI vận hành.",
+      "Nhận câu hỏi, trả về câu trả lời hoặc báo cần nhân viên.",
+      "Giữ knowledge base của shop."
+    ]
+  },
+  "KiotViet": {
+    "notes": [
+      "Phần mềm bán hàng của shop.",
+      "Teevo lấy dữ liệu bằng API và nhận webhook khi có thay đổi.",
+      "Teevo tạo đơn mới trên KiotViet khi khách xác nhận đơn."
+    ]
+  },
+  "Khách của shop": {
+    "notes": [
+      "Nhắn tin cho shop qua các nền tảng chat.",
+      "Mở trang công khai của Teevo để xem và xác nhận đơn do AI tạo nháp."
+    ]
+  },
+  "Firebase": {
+    "notes": [
+      "unichat-be gửi yêu cầu push, Firebase đẩy thông báo tới app mobile."
+    ]
+  },
+  "Teevo": {
+    "notes": [
+      "Gom tin nhắn từ 7 kênh về một nơi.",
+      "Nhân viên và AI cùng trả lời khách."
+    ]
+  },
+  "Chủ shop, nhân viên": {
+    "notes": [
+      "Trả lời khách trên web và app mobile.",
+      "Kết nối kênh chat, cấu hình AI và trả lời tự động cho shop."
+    ]
+  },
+  "Đội vận hành": {
+    "notes": [
+      "Dùng console nội bộ Inside để xem thống kê và quản lý knowledge base."
+    ]
+  },
+  "Đội vận hành Teevo": {
+    "notes": [
+      "Dùng console nội bộ Inside để xem thống kê và quản lý knowledge base."
+    ]
+  },
+  "Nền tảng chat": {
+    "notes": [
+      "Nơi khách của shop nhắn tin: Facebook, Zalo OA, Zalo cá nhân, TikTok, WhatsApp, Telegram, Discord.",
+      "Teevo nhận tin bằng webhook hoặc kết nối WebSocket, gửi trả lời bằng API của từng nền tảng."
+    ]
+  },
+  "Google": {
+    "notes": [
+      "Đăng nhập bằng tài khoản Google.",
+      "Google reCAPTCHA chặn dò mật khẩu ở màn hình đăng nhập."
+    ]
+  },
+  "Apple": {
+    "notes": [
+      "Đăng nhập bằng tài khoản Apple."
+    ]
+  }
+}

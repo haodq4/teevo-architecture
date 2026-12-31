@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light;
+  --ink: #1b2733;
+  --muted: #4d5b69;
+  --navy: #16324f;
+  --line: #dfe5ec;
+  --selected: #d9622b;
+  --hover: #0aa5ff;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f3f5f8;
+  color: var(--ink);
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+}
+
+/* Toolbar */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+h1 { margin: 0 16px 0 0; font-size: 18px; font-weight: 600; color: #10263c; }
+.spacer { flex: 1; }
+button, select {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid #b4c1cd;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #e9f1f9; }
+button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
+button:focus-visible, select:focus-visible, .node:focus-visible { outline: 3px solid var(--selected); outline-offset: 2px; }
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-button { display: inline-flex; align-items: center; justify-content: center; }
+.segmented { display: inline-flex; }
+.segmented button { display: inline-flex; align-items: center; gap: 6px; }
+.segmented button:first-child { border-radius: 8px 0 0 8px; }
+.segmented button:last-child { border-radius: 0 8px 8px 0; margin-left: -1px; }
+
+/* Diagram */
+main { flex: 1; display: flex; min-height: 0; }
+#canvas {
+  flex: 1;
+  overflow: hidden;
+  margin: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  touch-action: none;
+  cursor: grab;
+}
+#canvas.dragging { cursor: grabbing; }
+#canvas > svg { display: block; width: 100%; height: 100%; user-select: none; }
+#canvas.text-mode { cursor: default; touch-action: auto; }
+#canvas.text-mode > svg { user-select: text; }
+#canvas.text-mode text { cursor: text; }
+.node { cursor: pointer; }
+#canvas.text-mode .node { cursor: default; }
+.node:hover { opacity: .88; }
+.node, .edge, .label { transition: opacity .2s; }
+
+/* A node is selected: its routes stand out, the rest is dimmed */
+.has-selection :is(.node, .edge, .label):not(.related) { opacity: .13; }
+.has-selection .edge.related { stroke: var(--selected); stroke-width: 2.8; }
+.node.selected > rect:first-child { stroke: var(--selected); stroke-width: 4; }
+
+/* Hovered route. .hit is an invisible wide copy of each line, it makes thin lines easy to hover */
+.hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+#canvas .edge.hovered { opacity: 1; stroke: var(--hover); stroke-width: 3; }
+#canvas .edge.hovered[marker-end] { marker-end: url(#arrow-hover); }
+#canvas .label.hovered { opacity: 1; fill: #0077c8; }
+
+/* Detail panel */
+aside { width: 380px; padding: 20px; overflow: auto; border-left: 1px solid var(--line); background: #fff; }
+aside[hidden] { display: none; }
+h2 { margin: 0; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+h3 { margin: 22px 0 6px; font-size: 15px; }
+aside ul { margin: 0; padding-left: 18px; }
+aside li { margin-bottom: 6px; }
+.node-type { margin: 4px 0 14px; color: var(--muted); font-size: 14px; }
+.close { float: right; margin-left: 10px; }
+.link { display: block; width: 100%; margin-bottom: 6px; text-align: left; line-height: 1.35; }
+.link small { display: block; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 760px) {
+  main { flex-direction: column; }
+  aside { width: auto; height: 48%; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node, .edge, .label { transition: none; }
+}
